@@ -18,4 +18,10 @@ public interface BookingSeatRepository extends JpaRepository<BookingSeatEntity, 
     boolean existsByTrip_IdAndSeat_Id(Long tripId, Long seatId);
     long countByTrip_Id(Long tripId);
     void deleteByBooking_Id(Long bookingId);
+    @Query("""
+    select bs.seat.id
+    from BookingSeatEntity bs
+    where bs.trip.id = :tripId
+    """)
+    List<Long> findBookedSeatIds(@Param("tripId") Long tripId);
 }

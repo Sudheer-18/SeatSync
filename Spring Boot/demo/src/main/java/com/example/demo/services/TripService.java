@@ -79,8 +79,9 @@ public class TripService {
     public SeatMapResponse getSeats(Long tripId, AuthenticatedUser user) {
         TripEntity trip = findTrip(tripId);
         List<SeatEntity> tripSeats = seats.findByBus_IdOrderBySeatNumber(trip.getBus().getId());
-        Set<Long> booked = new HashSet<>(bookingSeats.findByTrip_Id(tripId).stream()
-            .map(item -> item.getSeat().getId()).toList());
+        Set<Long> booked = new HashSet<>(
+        bookingSeats.findBookedSeatIds(tripId)
+        );  
         Map<Long, String> owners = holds.owners(tripId, tripSeats);
         List<SeatMapResponse.SeatInfo> response = tripSeats.stream().map(seat -> {
             String owner = owners.get(seat.getId());
